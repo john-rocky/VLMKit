@@ -17,7 +17,7 @@ struct BackgroundCompositor {
     static let defaultCanvas = CGSize(width: 1024, height: 1024)
     /// Subject occupies this fraction of the canvas's shorter side. Sized
     /// to take the foreground while leaving a clear ring of background
-    /// visible — the user explicitly wanted the product BIG with the full
+    /// visible — the product stays BIG with the full
     /// background still readable.
     static let subjectFraction: CGFloat = 0.85
     /// Vertical placement bias used as a fallback when Vision saliency
@@ -44,8 +44,8 @@ struct BackgroundCompositor {
     ) -> UIImage? {
         guard let bgCG = background.cgImage else { return nil }
 
-        // Output canvas keeps the background's aspect — the user wants the
-        // entire scene visible, no cover-fill crop. Scale the background
+        // Output canvas keeps the background's aspect — the
+        // entire scene stays visible, no cover-fill crop. Scale the background
         // down (never up) to fit within `canvas`'s longest side.
         let bgSize = CGSize(width: bgCG.width, height: bgCG.height)
         let longestSourceSide = max(bgSize.width, bgSize.height)
