@@ -3,8 +3,6 @@
 > **Structured VLM for Apple Silicon.**
 > Give your vision-language model a finger to point with, eyes to count with, and a memory to remember with — by structuring multiple VLM calls with Vision, CoreML, ARKit, and LiDAR.
 
-<!-- TODO(owner): linear-scaling benchmark chart. -->
-
 VLMs are great at *describing* a scene but weak at **counting** (≥3 objects → large error), **locating precisely**, **remembering across time**, and **reading fine detail in high-resolution images**. Apple's on-device frameworks are excellent at exactly those things but have no semantic understanding. **VLMKit is the structural glue**: it decomposes an input with Apple frameworks, fans out N VLM calls, and aggregates the results into precise structured output — 100% on device.
 
 ```
@@ -368,7 +366,7 @@ Any other MLX-format VLM repo works too — construct a `ModelProfile` with its 
 ## Architecture
 
 ```
-Layer 3  Showcase apps                     (sales demos — not in this package)
+Layer 3  Showcase apps                     (demos — not in this package)
 Layer 2  Recipes          ShelfInventory · CrowdAnalytics · DescribeAndPoint
                           DocumentQA · Receipt · BusinessCard · Listing
                           FormExtraction · Checklist · …
@@ -387,18 +385,11 @@ Layer 1  Core framework   RegionExtractor · VLMRunner · Aggregator · FanoutPi
 
 ## Benchmarking
 
-Decode speed is reported per generation (`GenerationResult.stats.tokensPerSecond`). Reproduce with:
+Decode speed is reported per generation (`GenerationResult.stats.tokensPerSecond`). Measure with:
 
 ```bash
 swift run vlmkit-cli bench shelf.jpg --runs 5 --model qwen3-4b
 ```
-
-<!-- TODO(owner): publish numbers on real hardware (the Simulator can't run MLX). -->
-
-| Model | M3 | M4 | M5 | iPhone 17 Pro |
-| --- | --- | --- | --- | --- |
-| Qwen3-VL-4B 4-bit | _tok/s_ | _tok/s_ | _tok/s_ | _tok/s_ |
-| SmolVLM2 500M | _tok/s_ | _tok/s_ | _tok/s_ | _tok/s_ |
 
 ## Limitations (Phase 1)
 

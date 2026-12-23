@@ -7,13 +7,13 @@ turn pixels into structured, point-able results — entirely on-device.
 Four demos ship behind a picker, on one shared shell (photo on top, structured
 result below, with two-way result ↔ box highlighting):
 
-- **α1 Shelf Inventory** — tiles the image (grid fan-out), runs one VLM call per
+- **Shelf Inventory** — tiles the image (grid fan-out), runs one VLM call per
   tile, and aggregates a product count with per-product boxes.
-- **α2 Crowd Analytics** — **Vision** (`VNDetectHumanRectanglesRequest`) detects
+- **Crowd Analytics** — **Vision** (`VNDetectHumanRectanglesRequest`) detects
   each person, then one VLM call profiles each one with a detailed description.
   Vision says *where* the people are; the VLM says *who* they are. This Apple-
   framework × VLM pairing is VLMKit's core idea.
-- **P5 ROI Zoom** — tap any object and **MobileSAM**
+- **ROI Zoom** — tap any object and **MobileSAM**
   ([SAMKit](https://github.com/john-rocky/SamKit)) segments it on-device; the VLM
   then reads a high-resolution crop of just that region, surfacing fine detail
   (small text, marks, defects) the whole-image pass downscales away. SAM says
